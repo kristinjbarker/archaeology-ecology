@@ -1,9 +1,11 @@
 # 01B: potential daily irradiation on the actual terrain surface.
-# Load software-path settings from code/00_config.R before calling this function.
 # Source this file, then explicitly call prepare_solar_covariates().
-# No processing occurs on source(). Inputs are pinned to the reviewed 01A run.
+# Sourcing loads configuration/packages; solar processing requires the explicit call.
+# Inputs are pinned to the reviewed 01A run.
 # Units: Wh/m2/day; seasonal products are means of three representative days,
 # not seasonal totals or estimates of actual weather-dependent radiation.
+
+source("code/00_config.R")
 
 prepare_solar_covariates <- function(project_dir = getwd(),
     dem_dir = file.path(project_dir, "data/intermediate/dem30_20260923_182040"),

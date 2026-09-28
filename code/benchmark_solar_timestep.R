@@ -1,6 +1,5 @@
 # Standalone synthetic-domain timestep benchmark; no production files modified.
-# Load software-path settings from code/00_config.R before running this script.
-.libPaths(c(r_user_library, .libPaths()))
+source("code/00_config.R")
 library(terra)
 library(rgrass)
 run <- function() {

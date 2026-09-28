@@ -1,10 +1,9 @@
 # Temporary decision-making benchmark; NOT a numbered production script.
-# Sourcing this file only defines a function. Nothing runs until explicitly called:
+# Sourcing loads configuration/packages; the benchmark requires the explicit call:
 # source("code/benchmark_solar_resolution.R")
 # run_solar_resolution_benchmark(project_dir = getwd())
 # Run in a fresh R session, with terra and rgrass already installed.
-# Load software-path settings from code/00_config.R before calling the function.
-# Does not source 00_config.R, install packages, or overwrite production data.
+# Does not overwrite production data.
 #
 # Site: EPSG:3742 center (615000, 4860000), approximately
 # 43.88414 N, 109.56842 W. Read-only 60 m-spaced reconnaissance found:
@@ -25,6 +24,8 @@
 # https://grass.osgeo.org/grass-stable/manuals/r.sun.html
 # https://rspatial.github.io/terra/reference/resample.html
 # https://gdal.org/en/stable/programs/gdalwarp.html
+
+source("code/00_config.R")
 
 run_solar_resolution_benchmark <- function(
     project_dir = getwd(), output_dir = NULL,

@@ -81,7 +81,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   ## prep ##
   
     # use existing dem file for grid template
-    template <- rast("data/processed/environment/dem_study_area.tif")
+    template <- rast("data/processed/environment/dem_analysis_30m_epsg3742_mean.tif")
     
     # Convert species polygons to terra
     migration_vect <- vect(species_migration_areas)

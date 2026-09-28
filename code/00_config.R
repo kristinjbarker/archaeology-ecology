@@ -1,11 +1,11 @@
 
 #### USER-SPECIFIC INFO (FILE PATHS ETC) ####
 
-    # GRASS software location, for calculating solar radiation
-    osgeo4w_root <- "C:/Users/Kristin/AppData/Local/Programs/OSGeo4W"
-    osgeo4w_grass_subdir <- "apps/grass/grass85"
-    osgeo4w_python_subdir <- "apps/Python312"
-    r_user_library <- "C:/Users/Kristin/AppData/Local/R/win-library/4.6"
+    # Override these environment variables for a different OSGeo4W installation.
+    osgeo4w_root <- Sys.getenv("OSGEO4W_ROOT",
+      unset = file.path(Sys.getenv("LOCALAPPDATA"), "Programs/OSGeo4W"))
+    osgeo4w_grass_subdir <- Sys.getenv("OSGEO4W_GRASS_SUBDIR", unset = "apps/grass/grass85")
+    osgeo4w_python_subdir <- Sys.getenv("OSGEO4W_PYTHON_SUBDIR", unset = "apps/Python312")
 
 
 #### PACKAGES ####
