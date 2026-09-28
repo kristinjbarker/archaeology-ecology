@@ -10,7 +10,7 @@ data/processed/*
 data/intermediate/*
 !data/raw/README.md
 
-# ---- Exported products ----
+# ---- Exported or unused products ----
 code/*.html
 code/*.pdf
 docs/*

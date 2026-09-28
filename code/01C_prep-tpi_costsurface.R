@@ -8,7 +8,7 @@ source("code/00_config.R")
 ###########################################################################
 
 # read in the DEM
-dem <- rast("data/processed/environment/dem_utms.tif")
+dem <- rast("data/intermediate/dem_utms.tif")
 
 # define the three spatial extents (circle diameters, in m)
 w100 <- focalMat(dem, d = 100, type = "circle")

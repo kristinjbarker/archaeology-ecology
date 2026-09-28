@@ -60,7 +60,7 @@ prepare_analysis_dems <- function(project_dir = getwd(), output_dir = NULL) {
 
   # 3. Use a fresh directory. Nothing is written to old DEM filenames.
   if (is.null(output_dir)) output_dir <- file.path(project_dir,
-    "data/processed/environment", paste0("dem30_", format(Sys.time(), "%Y%m%d_%H%M%S")))
+    "data/intermediate", paste0("dem30_", format(Sys.time(), "%Y%m%d_%H%M%S")))
   if (file.exists(output_dir)) stop("Refusing to reuse output directory: ", output_dir)
   if (!dir.create(output_dir, recursive = TRUE)) stop("Cannot create output directory.")
   output_dir <- normalizePath(output_dir, winslash = "/", mustWork = TRUE)
@@ -71,7 +71,8 @@ prepare_analysis_dems <- function(project_dir = getwd(), output_dir = NULL) {
   on.exit(terra::terraOptions(tempdir = old_temp), add = TRUE)
   writeLines(files, file.path(output_dir, "source_files.txt"))
   save_raster <- function(r, name, type = "FLT4S") {
-    path <- file.path(output_dir, name)
+    path <- file.path(if (name == "dem_analysis_30m_epsg3742_mean.tif")
+      file.path(project_dir, "data/processed/environment") else output_dir, name)
     if (file.exists(path)) stop("Refusing to overwrite: ", path)
     terra::writeRaster(r, path, overwrite = FALSE, datatype = type, gdal = options_gdal)
   }

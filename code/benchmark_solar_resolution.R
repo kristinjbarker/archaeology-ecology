@@ -3,6 +3,7 @@
 # source("code/benchmark_solar_resolution.R")
 # run_solar_resolution_benchmark(project_dir = getwd())
 # Run in a fresh R session, with terra and rgrass already installed.
+# Load software-path settings from code/00_config.R before calling the function.
 # Does not source 00_config.R, install packages, or overwrite production data.
 #
 # Site: EPSG:3742 center (615000, 4860000), approximately
@@ -27,7 +28,7 @@
 
 run_solar_resolution_benchmark <- function(
     project_dir = getwd(), output_dir = NULL,
-    osgeo4w_root = "C:/Users/Kristin/AppData/Local/Programs/OSGeo4W",
+    osgeo4w_root = get("osgeo4w_root", envir=.GlobalEnv),
     nprocs = 1L) {
   for (pkg in c("terra", "rgrass")) {
     if (!requireNamespace(pkg, quietly = TRUE)) stop("Install first: ", pkg)
@@ -38,9 +39,9 @@ run_solar_resolution_benchmark <- function(
   stopifnot(length(nprocs) == 1L, is.finite(nprocs), nprocs >= 1,
             nprocs == as.integer(nprocs))
   project_dir <- normalizePath(project_dir, winslash = "/", mustWork = TRUE)
-  source_file <- file.path(project_dir, "data/processed/environment/dem_utms.tif")
-  grass_dir <- file.path(osgeo4w_root, "apps/grass/grass85")
-  python_home <- file.path(osgeo4w_root, "apps/Python312")
+  source_file <- file.path(project_dir, "data/intermediate/dem_utms.tif")
+  grass_dir <- file.path(osgeo4w_root, osgeo4w_grass_subdir)
+  python_home <- file.path(osgeo4w_root, osgeo4w_python_subdir)
   if (!file.exists(source_file)) stop("Missing source DEM: ", source_file)
   if (!dir.exists(grass_dir) || !dir.exists(python_home)) {
     stop("Review OSGeo4W/GRASS/Python paths before running.")
@@ -69,7 +70,7 @@ run_solar_resolution_benchmark <- function(
   # A fresh, dedicated output directory is REQUIRED; no existing directory
   # can be reused. All rasters, logs and GRASS maps are confined to this run.
   if (is.null(output_dir)) {
-    output_dir <- file.path(project_dir, "benchmark-results",
+    output_dir <- file.path(project_dir, "zOldMisc/benchmark results",
       paste0("solar_resolution_", format(Sys.time(), "%Y%m%d_%H%M%S"),
              "_", Sys.getpid()))
   }

@@ -1,13 +1,14 @@
 # 01B: potential daily irradiation on the actual terrain surface.
+# Load software-path settings from code/00_config.R before calling this function.
 # Source this file, then explicitly call prepare_solar_covariates().
 # No processing occurs on source(). Inputs are pinned to the reviewed 01A run.
 # Units: Wh/m2/day; seasonal products are means of three representative days,
 # not seasonal totals or estimates of actual weather-dependent radiation.
 
 prepare_solar_covariates <- function(project_dir = getwd(),
-    dem_dir = file.path(project_dir, "data/processed/environment/dem30_20260923_182040"),
+    dem_dir = file.path(project_dir, "data/intermediate/dem30_20260923_182040"),
     output_dir = NULL, step = 1, nprocs = 1L,
-    osgeo4w_root = "C:/Users/Kristin/AppData/Local/Programs/OSGeo4W") {
+    osgeo4w_root = get("osgeo4w_root", envir=.GlobalEnv)) {
   for (pkg in c("terra", "rgrass"))
     if (!requireNamespace(pkg, quietly=TRUE)) stop("Required package: ", pkg)
   stopifnot(length(step)==1, is.finite(step), step>0,
@@ -17,7 +18,7 @@ prepare_solar_covariates <- function(project_dir = getwd(),
   dem_dir <- normalizePath(dem_dir, winslash="/", mustWork=TRUE)
   terrain_file <- file.path(dem_dir, "dem_solar_30m_epsg3742_mean_10km.tif")
   terrain <- terra::rast(terrain_file)
-  analysis <- terra::rast(file.path(dem_dir, "dem_analysis_30m_epsg3742_mean.tif"))
+  analysis <- terra::rast(file.path(project_dir, "data/processed/environment/dem_analysis_30m_epsg3742_mean.tif"))
   eligible <- terra::rast(file.path(dem_dir, "analysis_valid_elevation_mask_30m.tif"))
   same_grid <- function(r, reference) {
     if (!terra::compareGeom(r, reference, lyrs=FALSE, stopOnError=FALSE) ||
@@ -33,7 +34,7 @@ prepare_solar_covariates <- function(project_dir = getwd(),
 
   # Fresh output directory protects old products and previous runs.
   if (is.null(output_dir)) output_dir <- file.path(project_dir,
-    "data/processed/environment", paste0("solar_terrain30_", format(Sys.time(), "%Y%m%d_%H%M%S")))
+    "data/intermediate", paste0("solar_terrain30_", format(Sys.time(), "%Y%m%d_%H%M%S")))
   if (file.exists(output_dir)) stop("Refusing to reuse output directory: ", output_dir)
   if (!dir.create(output_dir, recursive=TRUE)) stop("Cannot create output directory.")
   output_dir <- normalizePath(output_dir, winslash="/", mustWork=TRUE)
@@ -50,8 +51,8 @@ prepare_solar_covariates <- function(project_dir = getwd(),
     file.path(output_dir, "solar_settings.txt"))
 
   # Same OSGeo4W initialization that worked in the benchmark.
-  grass_dir <- file.path(osgeo4w_root, "apps/grass/grass85")
-  python_home <- file.path(osgeo4w_root, "apps/Python312")
+  grass_dir <- file.path(osgeo4w_root, osgeo4w_grass_subdir)
+  python_home <- file.path(osgeo4w_root, osgeo4w_python_subdir)
   if (!dir.exists(grass_dir) || !dir.exists(python_home)) stop("Check OSGeo4W paths.")
   env_names <- c("OSGEO4W_ROOT","GISBASE","GRASS_PYTHON","PYTHONHOME","GDAL_DATA",
     "PROJ_LIB","PATH","GISRC","GIS_LOCK","GRASS_REGION","WIND_OVERRIDE","OMP_NUM_THREADS")
@@ -106,7 +107,8 @@ prepare_solar_covariates <- function(project_dir = getwd(),
   days <- list(winter=c(335L,1L,32L), summer=c(166L,196L,227L))
   save_final <- function(r, filename) {
     same_grid(r, analysis)
-    path <- file.path(output_dir, filename)
+    path <- file.path(project_dir, if (grepl("_valid_mask_30m[.]tif$", filename))
+      "data/intermediate" else "data/processed/environment", filename)
     if (file.exists(path)) stop("Refusing to overwrite: ", path)
     saved <- terra::writeRaster(r, path, overwrite=FALSE, datatype="FLT4S",
       gdal=c("COMPRESS=LZW","TILED=YES","BIGTIFF=IF_SAFER"))

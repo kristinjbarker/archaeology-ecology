@@ -9,7 +9,7 @@ run_footprint_validation <- function(output_dir = NULL) {
   geo_res <- 1 / 10800
   nodata <- -999999
   ae <- c(498570, 701610, 4785540, 5004060)
-  if (is.null(output_dir)) output_dir <- file.path("benchmark-results",
+  if (is.null(output_dir)) output_dir <- file.path("zOldMisc/benchmark results",
     paste0("transformed_footprint_", format(Sys.time(), "%Y%m%d_%H%M%S")))
   if (file.exists(output_dir)) stop("Output directory already exists.")
   dir.create(output_dir, recursive = TRUE)

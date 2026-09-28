@@ -3,6 +3,9 @@
 
     # GRASS software location, for calculating solar radiation
     osgeo4w_root <- "C:/Users/Kristin/AppData/Local/Programs/OSGeo4W"
+    osgeo4w_grass_subdir <- "apps/grass/grass85"
+    osgeo4w_python_subdir <- "apps/Python312"
+    r_user_library <- "C:/Users/Kristin/AppData/Local/R/win-library/4.6"
 
 
 #### PACKAGES ####

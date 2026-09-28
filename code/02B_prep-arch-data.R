@@ -1,4 +1,4 @@
-source("00_config.R")
+source("code/00_config.R")
 
 # create shp of raw inventory data
 rawArch <- read.csv("data/raw/archaeology/inventory-latePrehistoric/arch-inventory-data.csv")

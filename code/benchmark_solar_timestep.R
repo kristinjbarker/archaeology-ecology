@@ -1,10 +1,11 @@
 # Standalone synthetic-domain timestep benchmark; no production files modified.
-.libPaths(c("C:/Users/Kristin/AppData/Local/R/win-library/4.6", .libPaths()))
+# Load software-path settings from code/00_config.R before running this script.
+.libPaths(c(r_user_library, .libPaths()))
 library(terra)
 library(rgrass)
 run <- function() {
-  old <- "benchmark-results/solar_resolution_20260923_173102_16448"
-  out <- file.path("benchmark-results", paste0("solar_timestep_",format(Sys.time(),"%Y%m%d_%H%M%S")))
+  old <- "zOldMisc/benchmark results/solar_resolution_20260923_173102_16448"
+  out <- file.path("zOldMisc/benchmark results", paste0("solar_timestep_",format(Sys.time(),"%Y%m%d_%H%M%S")))
   stopifnot(!file.exists(out), !nzchar(Sys.getenv("GISRC")))
   dir.create(out,recursive=TRUE)
   out <- normalizePath(out,winslash="/")
@@ -12,9 +13,9 @@ run <- function() {
   dem <- rast(file.path(old,"dem/mean30.tif"))
   stopifnot(all(res(dem)==30),nrow(dem)==280,ncol(dem)==280,
     all(as.vector(ext(dem))==c(610800,619200,4855800,4864200)))
-  root <- "C:/Users/Kristin/AppData/Local/Programs/OSGeo4W"
-  grass_dir <- file.path(root,"apps/grass/grass85")
-  python_home <- file.path(root,"apps/Python312")
+  root <- osgeo4w_root
+  grass_dir <- file.path(root,osgeo4w_grass_subdir)
+  python_home <- file.path(root,osgeo4w_python_subdir)
   Sys.unsetenv(c("GRASS_REGION","WIND_OVERRIDE"))
   Sys.setenv(OSGEO4W_ROOT=root,GISBASE=grass_dir,
     GRASS_PYTHON=file.path(root,"bin/python3.exe"),PYTHONHOME=python_home,
