@@ -142,7 +142,7 @@ prepare_solar_covariates <- function(project_dir = getwd(),
     names(stack) <- sprintf("%s_day%03d", season, days[[season]])
     save_final(stack, paste0(season,"_rad_stack_terrain30.tif"))
     # Require the same three dates everywhere instead of averaging whichever exist.
-    mean_rad <- mean(stack, na.rm=FALSE)
+    mean_rad <- terra::mean(stack, na.rm=FALSE)
     save_final(mean_rad, paste0("solar_",season,"_terrain30.tif"))
     valid <- terra::ifel(is.na(mean_rad),0,1)
     save_final(valid, paste0("solar_",season,"_valid_mask_30m.tif"))
