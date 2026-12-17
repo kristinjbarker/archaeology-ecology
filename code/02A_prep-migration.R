@@ -58,7 +58,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
  
 
   # export shps of migration area per species
-  for (sp in names(species_migration_areas)) {
+  for (sp in unique(species_migration_areas$species)) {
     
     # Clean species name for filenames
     sp_name <- gsub("[^A-Za-z0-9]+", "_", sp)
