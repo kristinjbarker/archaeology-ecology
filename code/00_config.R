@@ -40,7 +40,7 @@
     
 
     # projections of data
-    crs_arch <- ll
+    crs_arch <- "EPSG:32612"  # EAST / NORTH in the inventory CSV: WGS84 UTM zone 12N
     crs_ung <- utm
 
 
